@@ -1,26 +1,302 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+:root[data-theme="light"] {
+  --background: #f5f5f7;
+  --surface: #ffffff;
+  --surface-subtle: #f0f0f2;
+  --canvas: #fbfbfd;
+  --text-primary: #1d1d1f;
+  --text-secondary: #5f5f64;
+  --text-tertiary: #6e6e73;
+  --border: #d9d9de;
+  --border-strong: #b8b8be;
+  --accent: #0066cc;
+  --on-accent: #ffffff;
+  --arrow: #006edb;
+  --oxygen: #b42318;
+  --bromine: #8a5200;
+  --danger: #b42318;
+}
+
+:root[data-theme="dark"] {
+  --background: #000000;
+  --surface: #1c1c1e;
+  --surface-subtle: #252527;
+  --canvas: #101011;
+  --text-primary: #f5f5f7;
+  --text-secondary: #b3b3b8;
+  --text-tertiary: #8e8e93;
+  --border: #38383c;
+  --border-strong: #54545a;
+  --accent: #2997ff;
+  --on-accent: #101011;
+  --arrow: #64b5ff;
+  --oxygen: #ff7068;
+  --bromine: #f0a04b;
+  --danger: #ff6961;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground: var(--text-primary);
+  --font-sans: "Geist", "Geist Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
+  margin: 0;
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+button,
+a,
+input,
+summary,
+[tabindex="0"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  outline-offset: 3px;
+}
+
+sub,
+sup {
+  line-height: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.theme-toggle {
+  justify-self: end;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 590;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-strong);
+}
+
+.theme-toggle__icon {
+  display: grid;
+  place-items: center;
+}
+
+.theme-toggle__sun,
+.theme-toggle__light-label {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__moon,
+:root[data-theme="dark"] .theme-toggle__dark-label {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__sun {
+  display: grid;
+}
+
+:root[data-theme="dark"] .theme-toggle__light-label {
+  display: inline;
+}
+
+.svg-structure {
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.svg-bond {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.svg-bond--thin {
+  stroke-width: 2;
+}
+
+.svg-bond--pi {
+  stroke: var(--accent);
+}
+
+.svg-bond--bromine {
+  stroke: var(--bromine);
+}
+
+.svg-bond--polarized {
+  stroke-dasharray: 7 5;
+}
+
+.svg-pi-cloud {
+  fill: color-mix(in srgb, var(--accent) 9%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 42%, transparent);
+  stroke-dasharray: 5 5;
+  stroke-width: 1.5;
+}
+
+.svg-tail-label {
+  fill: var(--text-primary);
+  font-size: 28px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.svg-tail-label--small {
+  font-size: 21px;
+}
+
+.svg-carbon {
+  fill: var(--text-primary);
+  font-size: 31px;
+  font-weight: 630;
+}
+
+.svg-atom-number,
+.svg-caption,
+.svg-configuration {
+  fill: var(--text-tertiary);
+  font-size: 15px;
+  font-weight: 560;
+}
+
+.svg-caption {
+  font-size: 13px;
+}
+
+.svg-configuration {
+  fill: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.svg-hydrogen {
+  fill: var(--text-secondary);
+  font-size: 24px;
+  font-weight: 540;
+}
+
+.svg-bromine {
+  fill: var(--bromine);
+  font-size: 31px;
+  font-weight: 660;
+}
+
+.svg-charge {
+  fill: var(--bromine);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.svg-electron-arrow,
+.svg-approach {
+  fill: none;
+  stroke: var(--arrow);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.svg-approach {
+  stroke-dasharray: 5 6;
+  stroke-width: 2;
+}
+
+.svg-arrow-head {
+  fill: var(--arrow);
+}
+
+.svg-lone-pair {
+  fill: var(--arrow);
+}
+
+.svg-solid-wedge {
+  fill: var(--text-primary);
+}
+
+.svg-hashed-wedge line {
+  stroke: var(--text-primary);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.svg-stage-species {
+  animation: stage-in 260ms ease-out both;
+}
+
+@keyframes stage-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 620px) {
+  .theme-toggle {
+    width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .theme-toggle__dark-label,
+  .theme-toggle__light-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
