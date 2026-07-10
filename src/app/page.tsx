@@ -1,4 +1,5 @@
 import { FullOleicStructure } from "@/components/molecule-diagrams";
+import { OleicAcid3D } from "@/components/oleic-acid-3d";
 import { ReactionSimulator } from "@/components/reaction-simulator";
 import { ThemeToggle } from "@/components/theme-toggle";
 import styles from "./page.module.css";
@@ -46,6 +47,7 @@ export default function Home() {
           </a>
           <nav className={styles.nav} aria-label="Page sections">
             <a href="#overview">Overview</a>
+            <a href="#model">3D Model</a>
             <a href="#simulation">Simulation</a>
             <a href="#evidence">Evidence</a>
             <a href="#sources">Sources</a>
@@ -83,9 +85,20 @@ export default function Home() {
           <div><span>Functional classes</span><strong>Alkene · carboxylic acid</strong></div>
         </section>
 
+        <section className={styles.section} id="model" aria-labelledby="model-title">
+          <div className={styles.sectionIntro}>
+            <p className={styles.sectionIndex}>01 · Three-dimensional structure</p>
+            <h2 id="model-title">Rotate the molecule in space.</h2>
+            <p>
+              Explore one computed oleic-acid conformer from PubChem. The C9=C10 reaction centre is highlighted in blue; drag to rotate and scroll or pinch to zoom.
+            </p>
+          </div>
+          <OleicAcid3D />
+        </section>
+
         <section className={styles.section} id="simulation" aria-labelledby="simulation-title">
           <div className={styles.sectionIntro}>
-            <p className={styles.sectionIndex}>01 · Interactive mechanism</p>
+            <p className={styles.sectionIndex}>02 · Interactive mechanism</p>
             <h2 id="simulation-title">Track every electron pair.</h2>
             <p>
               The net transformation is SL core content. The bromonium intermediate, curved-arrow mechanism and stereochemical outcome are shown as an HL extension.
@@ -96,7 +109,7 @@ export default function Home() {
 
         <section className={styles.section} id="evidence" aria-labelledby="evidence-title">
           <div className={styles.sectionIntro}>
-            <p className={styles.sectionIndex}>02 · Molecular accounting</p>
+            <p className={styles.sectionIndex}>03 · Molecular accounting</p>
             <h2 id="evidence-title">What changes—and what does not.</h2>
           </div>
 
@@ -135,7 +148,7 @@ export default function Home() {
 
         <section className={`${styles.section} ${styles.contextSection}`} aria-labelledby="context-title">
           <div className={styles.sectionIntro}>
-            <p className={styles.sectionIndex}>03 · Observation and interpretation</p>
+            <p className={styles.sectionIndex}>04 · Observation and interpretation</p>
             <h2 id="context-title">A visible change, with limits.</h2>
           </div>
 
@@ -169,7 +182,7 @@ export default function Home() {
 
         <section className={`${styles.section} ${styles.sourcesSection}`} id="sources" aria-labelledby="sources-title">
           <div className={styles.sectionIntro}>
-            <p className={styles.sectionIndex}>04 · Sources</p>
+            <p className={styles.sectionIndex}>05 · Sources</p>
             <h2 id="sources-title">Evidence behind the model.</h2>
             <p>Primary scientific literature and authoritative chemical records were preferred.</p>
           </div>

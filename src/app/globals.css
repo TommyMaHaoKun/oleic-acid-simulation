@@ -17,6 +17,9 @@
   --oxygen: #b42318;
   --bromine: #8a5200;
   --danger: #b42318;
+  --model-carbon: #515156;
+  --model-oxygen: #c83f3f;
+  --model-bond: #96969c;
 }
 
 :root[data-theme="dark"] {
@@ -35,13 +38,16 @@
   --oxygen: #ff7068;
   --bromine: #f0a04b;
   --danger: #ff6961;
+  --model-carbon: #d1d1d6;
+  --model-oxygen: #ff6961;
+  --model-bond: #8e8e93;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--text-primary);
-  --font-sans: "Geist", "Geist Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --font-sans: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
 }
 
 * {
@@ -57,10 +63,16 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text-primary);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", "Segoe UI", sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   transition: background-color 180ms ease, color 180ms ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", "Segoe UI", sans-serif;
 }
 
 button,
@@ -143,7 +155,7 @@ sup {
 
 .svg-structure {
   color: var(--text-primary);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", "Segoe UI", sans-serif;
 }
 
 .svg-bond {
